@@ -1,0 +1,128 @@
+{
+  "name": "transform2",
+  "scanId": 4,
+  "description": "Transform for Condition and MedicationRequest resources.",
+  "resources": [
+    {
+      "resourceType": "Condition",
+      "columns": [
+        {
+          "name": "CurrentCondition",
+          "type": "String",
+          "path": "Condition.clinicalStatus.coding.code",
+          "index": false,
+          "dataIndex": false,
+          "length": 10,
+          "RENAMED": "ConditionClinicalStatusCodingCode"
+        },
+        {
+          "name": "ConditionCode",
+          "type": "String",
+          "path": "Condition.code.coding.code",
+          "index": false,
+          "dataIndex": false,
+          "length": 50,
+          "RENAMED": "ConditionCodeCodingCode"
+        },
+        {
+          "name": "ConditionDisplay",
+          "type": "String",
+          "path": "Condition.code.coding.display",
+          "index": false,
+          "dataIndex": false,
+          "length": 100,
+          "RENAMED": "ConditionCodeCodingDisplay"
+        },
+        {
+          "name": "SubjectReference",
+          "type": "String",
+          "path": "Condition.subject.reference",
+          "index": false,
+          "dataIndex": false,
+          "length": 50,
+          "RENAMED": "ConditionSubjectReference"
+        },
+        {
+          "name": "ConditionOnsetDateTime",
+          "type": "String",
+          "path": "Condition.onsetDateTime",
+          "index": false,
+          "dataIndex": false,
+          "length": 50
+        },
+        {
+          "name": "ConditionMetaLastUpdated",
+          "type": "String",
+          "path": "Condition.meta.lastUpdated",
+          "index": false,
+          "dataIndex": false,
+          "length": 50
+        }
+      ]
+    },
+    {
+      "resourceType": "MedicationRequest",
+      "columns": [
+        {
+          "name": "RequestStatus",
+          "type": "String",
+          "path": "MedicationRequest.status",
+          "index": false,
+          "dataIndex": false,
+          "length": 10,
+          "RENAMED": "MedicationRequestStatus"
+        },
+        {
+          "name": "LastUpdated",
+          "type": "String",
+          "path": "MedicationRequest.meta.lastUpdated",
+          "index": false,
+          "dataIndex": false,
+          "length": 50,
+          "RENAMED": "MedicationRequestMetaLastUpdated"
+        },
+        {
+          "name": "MedicationRequestCode",
+          "type": "String",
+          "path": "MedicationRequest.medicationCodeableConcept.coding.code",
+          "index": false,
+          "dataIndex": false,
+          "length": 10,
+          "RENAMED": "MedicationRequestMedicationCodeableConceptCodingCode"
+        },
+        {
+          "name": "MedicationRequestDisplay",
+          "type": "String",
+          "path": "MedicationRequest.medicationCodeableConcept.coding.display",
+          "index": false,
+          "dataIndex": false,
+          "length": 250,
+          "RENAMED": "MedicationRequestMedicationCodeableConceptCodingDisplay"
+        },
+        {
+          "name": "SubjectReference",
+          "type": "String",
+          "path": "MedicationRequest.subject.reference",
+          "index": false,
+          "dataIndex": false,
+          "length": 50,
+          "RENAMED": "MedicationRequestSubjectReference"
+        },
+        {
+          "name": "ReasonReference",
+          "type": "String",
+          "path": "MedicationRequest.reasonReference.reference",
+          "index": false,
+          "dataIndex": false,
+          "length": 50,
+          "RENAMED": "MedicationRequestReasonReferenceReference"
+        }
+      ]
+    }
+  ],
+  "version": 1,
+  "scanStartDateTime": "2025-08-02T11:36:57Z",
+  "scanFHIRRepositoryName": "fhirserver",
+  "id": 9,
+  "lastModified": "2025-08-07T11:21:56.361Z"
+}

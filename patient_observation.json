@@ -1,0 +1,168 @@
+{
+  "name": "transform1",
+  "scanId": 4,
+  "description": "Transformining patient and observation resources.",
+  "resources": [
+    {
+      "resourceType": "Patient",
+      "columns": [
+        {
+          "name": "LastUpdated",
+          "type": "String",
+          "path": "Patient.meta.lastUpdated",
+          "index": true,
+          "dataIndex": false,
+          "length": 50,
+          "RENAMED": "PatientMetaLastUpdated"
+        },
+        {
+          "name": "PatientIdentifierValue",
+          "type": "String",
+          "path": "Patient.identifier.value",
+          "index": false,
+          "dataIndex": false,
+          "length": 50
+        },
+        {
+          "name": "LastName",
+          "type": "String",
+          "path": "Patient.name.where(use = 'official').family",
+          "index": false,
+          "dataIndex": false,
+          "length": 50,
+          "RENAMED": "PatientNameFamily"
+        },
+        {
+          "name": "FirstName",
+          "type": "String",
+          "path": "Patient.name.where(use = 'official').given",
+          "index": false,
+          "dataIndex": false,
+          "length": 10,
+          "RENAMED": "PatientNameGiven"
+        },
+        {
+          "name": "Gender",
+          "type": "String",
+          "path": "Patient.gender",
+          "index": false,
+          "dataIndex": false,
+          "length": 10,
+          "RENAMED": "PatientGender"
+        },
+        {
+          "name": "BirthDate",
+          "type": "String",
+          "path": "Patient.birthDate",
+          "index": false,
+          "dataIndex": false,
+          "length": 10,
+          "RENAMED": "PatientBirthDate"
+        },
+        {
+          "name": "AddressCity",
+          "type": "String",
+          "path": "Patient.address.city",
+          "index": false,
+          "dataIndex": false,
+          "length": 50,
+          "RENAMED": "PatientAddressCity"
+        },
+        {
+          "name": "MaritalStatus",
+          "type": "String",
+          "path": "Patient.maritalStatus.coding.display",
+          "index": false,
+          "dataIndex": false,
+          "length": 50,
+          "RENAMED": "PatientMaritalStatusCodingDisplay"
+        }
+      ]
+    },
+    {
+      "resourceType": "Observation",
+      "columns": [
+        {
+          "name": "LastUpdated",
+          "type": "String",
+          "path": "Observation.meta.lastUpdated",
+          "index": true,
+          "dataIndex": false,
+          "length": 50,
+          "RENAMED": "ObservationMetaLastUpdated"
+        },
+        {
+          "name": "ObservationCategory",
+          "type": "String",
+          "path": "Observation.category.coding.code",
+          "index": false,
+          "dataIndex": false,
+          "length": 50,
+          "RENAMED": "ObservationCategoryCodingCode"
+        },
+        {
+          "name": "SubjectReference",
+          "type": "String",
+          "path": "Observation.subject.reference",
+          "index": false,
+          "dataIndex": false,
+          "length": 50,
+          "RENAMED": "ObservationSubjectReference"
+        }
+      ],
+      "subTables": [
+        {
+          "name": "ObservationComponents",
+          "path": "Observation.component",
+          "columns": [
+            {
+              "name": "System",
+              "path": "code.coding.system",
+              "type": "String"
+            },
+            {
+              "name": "Code",
+              "path": "code.coding.code",
+              "type": "String"
+            },
+            {
+              "name": "Display",
+              "path": "code.coding.display",
+              "type": "String"
+            },
+            {
+              "name": "Text",
+              "path": "code.text",
+              "type": "String"
+            },
+            {
+              "name": "ValueQuantity",
+              "path": "valueQuantity.value",
+              "type": "Number"
+            },
+            {
+              "name": "ValueUnit",
+              "path": "valueQuantity.unit",
+              "type": "String"
+            },
+            {
+              "name": "ValueSystem",
+              "path": "valueQuantity.system",
+              "type": "String"
+            },
+            {
+              "name": "ValueCode",
+              "path": "valueQuantity.code",
+              "type": "String"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "version": 1,
+  "scanStartDateTime": "2025-08-02T11:36:57Z",
+  "scanFHIRRepositoryName": "fhirserver",
+  "id": 4,
+  "lastModified": "2025-08-06T11:13:47.13Z"
+}

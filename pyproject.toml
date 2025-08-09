@@ -1,0 +1,17 @@
+[project]
+name = "lesson27"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "intersystems-irispython",
+    "jupyter>=1.1.1",
+    "matplotlib>=3.10.5",
+    "numpy>=2.3.2",
+    "pandas>=2.3.1",
+    "requests>=2.32.4",
+]
+
+[tool.uv.sources]
+intersystems-irispython = { path = "intersystems_irispython-3.2.0-py3-none-any.whl" }
